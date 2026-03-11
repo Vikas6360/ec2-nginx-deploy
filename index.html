@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GitHub to AWS EC2 Deployment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1a2332}
+
+    header{background:#232f3e;color:white;padding:40px 24px;text-align:center}
+    header h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;margin-bottom:10px}
+    header p{font-size:.95rem;color:#a8bdd0;max-width:580px;margin:0 auto;line-height:1.7}
+    header p span{color:#4db8d4;font-weight:500}
+
+    main{max-width:1200px;margin:0 auto;padding:40px 24px 60px}
+
+    .sec-title{font-size:1.1rem;font-weight:700;color:#232f3e;margin-bottom:28px;display:flex;align-items:center;gap:10px}
+    .sec-title::after{content:'';flex:1;height:1px;background:#cdd8e3}
+    .num{background:#232f3e;color:white;font-size:.7rem;padding:3px 8px;border-radius:4px;font-family:'Share Tech Mono',monospace}
+
+    .flow{margin-bottom:52px}
+
+    .flow-wrap{
+      display:flex;
+      flex-wrap:nowrap;
+      justify-content:center;
+      align-items:center;
+      gap:4px;
+    }
+
+    .step{
+      background:white;
+      flex:1;
+      max-width:118px;
+      padding:18px 8px 14px;
+      border-radius:12px;
+      box-shadow:0 2px 8px rgba(0,0,0,.08);
+      text-align:center;
+      border:1px solid #e0e8f0;
+    }
+
+    .icon{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:1.5rem}
+    .o{background:#fff3e0}.b{background:#e3f2fd}.g{background:#e8f5e9}.p{background:#f3e5f5}.gr{background:#eceff1}.t{background:#e0f7fa}.i{background:#e8eaf6}.r{background:#fce4ec}
+
+    .step h3{font-size:.75rem;font-weight:700;color:#232f3e;margin-bottom:4px}
+    .step p{font-size:.62rem;color:#6b8299;line-height:1.4;font-family:'Share Tech Mono',monospace}
+
+    .arrow{
+      font-size:20px;
+      color:#232f3e;
+      font-weight:900;
+      flex-shrink:0;
+      filter:drop-shadow(0 0 2px rgba(0,0,0,0.3));
+    }
+
+    .tech-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:14px;
+    }
+
+    .tech-card{
+      background:white;
+      border:1px solid #e0e8f0;
+      border-radius:10px;
+      padding:16px 14px;
+      text-align:center;
+      width:130px;
+    }
+
+    .ticon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:1.5rem}
+    .tname{font-size:.82rem;font-weight:700;color:#1a2332;display:block;margin-bottom:3px}
+    .tsub{font-size:.65rem;color:#99b0c4;font-family:'Share Tech Mono',monospace}
+
+    footer{background:#232f3e;color:#6b8299;text-align:center;padding:20px;font-size:.78rem;font-family:'Share Tech Mono',monospace;letter-spacing:.05em}
+    footer span{color:#4db8d4}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GitHub to AWS EC2 Deployment</h1>
+  <p>This webpage is hosted on an <span>AWS EC2 instance</span> using <span>Nginx web server</span>. The project demonstrates deploying a static website from GitHub to a cloud server.</p>
+</header>
+
+<main>
+
+  <section class="flow">
+    <div class="sec-title"><span class="num">01</span>Deployment Workflow</div>
+    <div class="flow-wrap">
+
+      <div class="step"><div class="icon o">☁️</div><h3>AWS EC2</h3><p>Go to EC2 Console</p></div>
+      <div class="arrow">➤</div>
+      <div class="step"><div class="icon r">🖱️</div><h3>Launch Instance</h3><p>Create Ubuntu Instance</p></div>
+      <div class="arrow">➤</div>
+      <div class="step"><div class="icon b">🖥️</div><h3>SSH</h3><p>Connect via MobaXterm</p></div>
+      <div class="arrow">➤</div>
+      <div class="step"><div class="icon g">⚙️</div><h3>Nginx</h3><p>Install Web Server</p></div>
+      <div class="arrow">➤</div>
+      <div class="step"><div class="icon p">🔍</div><h3>Status Check</h3><p>systemctl status nginx</p></div>
+      <div class="arrow">➤</div>
+      <div class="step"><div class="icon gr">🐙</div><h3>GitHub</h3><p>Clone Repository</p></div>
+      <div class="arrow">➤</div>
+      <div class="step"><div class="icon t">📁</div><h3>Web Directory</h3><p>/var/www/html</p></div>
+      <div class="arrow">➤</div>
+      <div class="step"><div class="icon i">🌐</div><h3>Browser</h3><p>Access via Public IPv4</p></div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="num">02</span>Technologies Used</div>
+    <div class="tech-wrap">
+      <div class="tech-card"><div class="ticon o">☁️</div><span class="tname">AWS EC2</span><span class="tsub">Cloud Instance</span></div>
+      <div class="tech-card"><div class="ticon g">⚙️</div><span class="tname">Nginx</span><span class="tsub">Web Server</span></div>
+      <div class="tech-card"><div class="ticon gr">🐙</div><span class="tname">GitHub</span><span class="tsub">Repository</span></div>
+      <div class="tech-card"><div class="ticon b">🐧</div><span class="tname">Linux</span><span class="tsub">Server OS</span></div>
+      <div class="tech-card"><div class="ticon i">🌐</div><span class="tname">HTML</span><span class="tsub">Frontend</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>AWS EC2</span> &nbsp;|&nbsp; <span>Nginx</span> &nbsp;|&nbsp; <span>GitHub</span> &nbsp;|&nbsp; Deployed on Linux Server
+</footer>
+
+</body>
+</html>
